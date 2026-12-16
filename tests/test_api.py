@@ -31,6 +31,14 @@ def test_create_and_list_items(client):
     assert items[1]["done"] is True
 
 
+def test_list_items_pagination(client):
+    for n in range(5):
+        client.post("/items", json={"title": f"task {n}"})
+    page = client.get("/items", params={"limit": 2, "offset": 1}).json()
+    assert [i["id"] for i in page] == [2, 3]
+    assert client.get("/items", params={"limit": 0}).status_code == 422
+
+
 def test_metrics_exposed(client):
     client.get("/health")
     client.post("/items", json={})

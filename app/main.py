@@ -9,10 +9,11 @@ from __future__ import annotations
 import logging
 import os
 import time
-from itertools import count
+from itertools import count, islice
 from threading import Lock
+from typing import Annotated
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Query, Request, Response
 from prometheus_client import (
     CONTENT_TYPE_LATEST,
     CollectorRegistry,
@@ -72,9 +73,9 @@ class Storage:
         self._ids = count(1)
         self._lock = Lock()
 
-    def list(self) -> list[Item]:
+    def list(self, limit: int, offset: int = 0) -> list[Item]:
         with self._lock:
-            return list(self._items.values())
+            return list(islice(self._items.values(), offset, offset + limit))
 
     def add(self, data: ItemIn) -> Item:
         with self._lock:
@@ -130,8 +131,11 @@ def version() -> dict[str, str]:
 
 
 @app.get("/items", response_model=list[Item])
-def list_items() -> list[Item]:
-    return storage.list()
+def list_items(
+    limit: Annotated[int, Query(ge=1, le=1000)] = 100,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> list[Item]:
+    return storage.list(limit=limit, offset=offset)
 
 
 @app.post("/items", response_model=Item, status_code=201)
