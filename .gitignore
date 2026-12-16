@@ -1,4 +1,4 @@
-# Environment / secrets
+# Окружение и секреты
 .env
 .env.*
 !.env.example
@@ -18,12 +18,12 @@ htmlcov/
 reports/
 *.egg-info/
 
-# IDE / OS
+# IDE и ОС
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
 
-# Load test raw output (сырые .jtl большие; HTML-отчёт коммитится)
+# Сырые результаты JMeter: .jtl большие, HTML-отчёт коммитится
 loadtest/results/*.jtl
 jmeter.log

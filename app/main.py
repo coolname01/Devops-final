@@ -1,6 +1,6 @@
-"""Todo REST service with Prometheus metrics.
+"""Todo REST-сервис с метриками Prometheus.
 
-Configuration is read from environment variables only:
+Конфигурация задаётся только переменными окружения:
 APP_HOST, APP_PORT, APP_VERSION, LOG_LEVEL.
 """
 
@@ -66,7 +66,7 @@ class Item(ItemIn):
 
 
 class Storage:
-    """Thread-safe in-memory storage."""
+    """Потокобезопасное хранилище задач в памяти."""
 
     def __init__(self) -> None:
         self._items: dict[int, Item] = {}
@@ -97,7 +97,7 @@ app = FastAPI(title="Todo Service", version=APP_VERSION)
 
 
 def _route_path(request: Request) -> str:
-    # Use the route template to keep label cardinality bounded.
+    # Шаблон маршрута вместо фактического пути, чтобы число временных рядов не росло.
     route = request.scope.get("route")
     return getattr(route, "path", "unmatched")
 
@@ -155,7 +155,7 @@ def run() -> None:
 
     uvicorn.run(
         "app.main:app",
-        host=os.getenv("APP_HOST", "0.0.0.0"),  # noqa: S104 - bind inside container
+        host=os.getenv("APP_HOST", "0.0.0.0"),  # noqa: S104 — в контейнере нужно слушать все интерфейсы
         port=int(os.getenv("APP_PORT", "8000")),
         log_level=LOG_LEVEL.lower(),
     )

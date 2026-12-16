@@ -9,7 +9,8 @@ target-version = "py312"
 extend-exclude = ["loadtest"]
 
 [tool.ruff.lint]
-# E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade, S bandit, SIM simplify, N naming
+# E/W — pycodestyle, F — pyflakes, I — isort, B — bugbear, UP — pyupgrade,
+# S — bandit, SIM — упрощения, N — именование
 select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "N"]
 
 [tool.ruff.lint.per-file-ignores]
