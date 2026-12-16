@@ -283,21 +283,4 @@ jmeter -n -t loadtest/loadtest.jmx -l loadtest/results/results.jtl -e -o loadtes
 13. `grafana-dashboard.png` — дашборд «Todo Service» во время или сразу после нагрузочного теста.
 14. `jmeter-report.png` — `loadtest/results/report/index.html` (Dashboard → Statistics).
 
-## Что сделать вручную
 
-Шаги, которые выполняет владелец репозитория:
-
-```bash
-# 1. PR demo/broken-test → dev и demo/ruff-violation → dev (демонстрация CI), затем merge или close
-#    https://github.com/coolname01/Devops-final/compare/dev...demo/broken-test?expand=1
-#    https://github.com/coolname01/Devops-final/compare/dev...demo/ruff-violation?expand=1
-# 2. PR dev → main, дождаться зелёного CI, Merge
-#    https://github.com/coolname01/Devops-final/compare/main...dev?expand=1
-# 3. Релиз
-git switch main && git pull
-git tag -a v1.0.0 -m "Release 1.0.0"
-git push origin v1.0.0
-# 4. Сделать пакет публичным: Package settings → Change visibility → Public
-# 5. Проверка
-docker pull ghcr.io/coolname01/devops-final:v1.0.0
-```
