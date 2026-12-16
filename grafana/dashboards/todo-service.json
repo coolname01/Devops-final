@@ -125,9 +125,9 @@
         { "refId": "B", "expr": "(sum(rate(http_errors_total{job=\"todo-app\"}[1m])) or vector(0)) / clamp_min(sum(rate(http_requests_total{job=\"todo-app\"}[1m])), 1e-9)", "legendFormat": "error ratio" }
       ],
       "fieldConfig": {
-        "defaults": { "unit": "reqps", "custom": { "fillOpacity": 10 } },
+        "defaults": { "unit": "reqps", "min": 0, "custom": { "fillOpacity": 10, "axisSoftMax": 1 } },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "error ratio" }, "properties": [ { "id": "unit", "value": "percentunit" }, { "id": "custom.axisPlacement", "value": "right" }, { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } } ] }
+          { "matcher": { "id": "byName", "options": "error ratio" }, "properties": [ { "id": "unit", "value": "percentunit" }, { "id": "max", "value": 1 }, { "id": "custom.axisSoftMax", "value": 0.1 }, { "id": "custom.axisPlacement", "value": "right" }, { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } } ] }
         ]
       },
       "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
