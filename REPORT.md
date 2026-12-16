@@ -287,7 +287,7 @@ jmeter -n -t loadtest/loadtest.jmx -l loadtest/results/results.jtl -e -o loadtes
 
 ## Что сделать вручную
 
-См. одноимённый раздел в сообщении исполнителя или выполните шаги ниже.
+Шаги, которые выполняет владелец репозитория:
 
 ```bash
 # 1. PR demo/broken-test → dev и demo/ruff-violation → dev (демонстрация CI), затем merge или close
