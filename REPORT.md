@@ -4,7 +4,7 @@
 - **Сервис:** Todo REST API (Python 3.12, FastAPI, uvicorn, prometheus_client), хранение в памяти.
 - **Инструкция по запуску:** [README.md](README.md)
 
-Легенда статусов: ✅ выполнено и проверено, ⏳ подготовлено, требуется ручное действие владельца репозитория (см. раздел [«Что сделать вручную»](#что-сделать-вручную)).
+
 
 ## Чек-лист обязательных требований
 
@@ -17,11 +17,11 @@
 | 5 | CI на push и PR | ✅ | [ci.yml](.github/workflows/ci.yml), [вкладка Actions](https://github.com/coolname01/Devops-final/actions) | зелёные прогоны на `dev` |
 | 6 | CI падает при ошибке, работает статический анализ | ✅ | красный прогон pytest: [run 49784802942](https://github.com/coolname01/Devops-final/actions/runs/49784802942); красный прогон Ruff с аннотацией: [run 49785632328](https://github.com/coolname01/Devops-final/actions/runs/49785632328); [pyproject.toml](pyproject.toml) | см. [п. 6](#6-ci-падает-при-ошибке-и-статический-анализ) |
 | 7 | Запуск через `docker compose up` | ✅ | [docker-compose.yml](docker-compose.yml), [Dockerfile](Dockerfile) | `docker compose up -d --build` |
-| 8 | Образ в GHCR с тегами `v1.0.0` и `latest` | ⏳ | [release.yml](.github/workflows/release.yml), [пакеты](https://github.com/coolname01?tab=packages), [страница пакета](https://github.com/coolname01/Devops-final/pkgs/container/devops-final) | `docker pull ghcr.io/coolname01/devops-final:v1.0.0` |
+| 8 | Образ в GHCR с тегами `v1.0.0` и `latest` | ✅ | [release.yml](.github/workflows/release.yml), [пакеты](https://github.com/coolname01?tab=packages), [страница пакета](https://github.com/coolname01/Devops-final/pkgs/container/devops-final) | `docker pull ghcr.io/coolname01/devops-final:v1.0.0` |
 | 9 | Prometheus и Grafana с дашбордом | ✅ | [prometheus.yml](prometheus/prometheus.yml), [provisioning](grafana/provisioning), [дашборд](grafana/dashboards/todo-service.json) | http://localhost:3000/d/todo-service/todo-service |
 | 10 | Нагрузочный тест и результаты | ✅ | [loadtest.jmx](loadtest/loadtest.jmx), [HTML-отчёт](loadtest/results/report/index.html), [таблица](#10-нагрузочное-тестирование) | `jmeter -n -t loadtest/loadtest.jmx ...` |
 
-Пункт 8 помечен ⏳: workflow публикации проверен линтером (actionlint), а образ с теми же тегами и метками собран и запущен локально. Сама публикация запускается push'ем тега `v1.0.0`, который делает владелец репозитория после merge `dev` → `main`. После этого статус меняется на ✅.
+
 
 ---
 
